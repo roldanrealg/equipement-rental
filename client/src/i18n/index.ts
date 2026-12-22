@@ -3,6 +3,7 @@ import { initReactI18next } from "react-i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import enCommon from "./locales/en/common.json";
 import zhCommon from "./locales/zh/common.json";
+import esCommon from "./locales/es/common.json";
 
 // Keep the small shell dictionary available even offline. Load other languages
 // and namespaces only when their route needs them; Vite emits hashed chunks.
@@ -18,9 +19,9 @@ const backend: BackendModule = {
 };
 
 i18n.use(LanguageDetector).use(backend).use(initReactI18next).init({
-  resources: { en: { common: enCommon }, zh: { common: zhCommon } },
+  resources: { en: { common: enCommon }, zh: { common: zhCommon }, es: { common: esCommon } },
   partialBundledLanguages: true,
-  supportedLngs: ["en", "zh"],
+  supportedLngs: ["en", "zh", "es"],
   load: "languageOnly",
   ns: ["common"],
   fallbackLng: "en",
@@ -30,8 +31,8 @@ i18n.use(LanguageDetector).use(backend).use(initReactI18next).init({
 });
 
 if (typeof document !== "undefined") {
-  i18n.on("languageChanged", language => { document.documentElement.lang = language.startsWith("zh") ? "zh" : "en"; });
-  document.documentElement.lang = i18n.language?.startsWith("zh") ? "zh" : "en";
+  i18n.on("languageChanged", language => { document.documentElement.lang = language.startsWith("zh") ? "zh" : language.startsWith("es") ? "es" : "en"; });
+  document.documentElement.lang = i18n.language?.startsWith("zh") ? "zh" : i18n.language?.startsWith("es") ? "es" : "en";
 }
 
 export default i18n;

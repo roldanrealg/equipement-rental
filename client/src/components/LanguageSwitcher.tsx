@@ -6,11 +6,14 @@ import { Globe } from "lucide-react";
 export default function LanguageSwitcher() {
   const { i18n, t } = useTranslation();
   const [loading, setLoading] = useState(false);
-  const isZh = i18n.language?.startsWith("zh");
+  const supported = ["en", "zh", "es"] as const;
+  const labels: Record<string, string> = { en: "EN", zh: "中", es: "ES" };
+  const current = supported.includes(i18n.language as any) ? (i18n.language as typeof supported[number]) : "en";
 
   const toggle = () => {
     if (loading) return;
-    const target = isZh ? "en" : "zh";
+    const idx = supported.indexOf(current);
+    const target = supported[(idx + 1) % supported.length];
     setLoading(true);
     i18n.loadLanguages(target, error => {
       if (error) { toast.error(t("workspace.languageFailed")); setLoading(false); return; }
@@ -27,7 +30,7 @@ export default function LanguageSwitcher() {
       aria-label="Switch language"
     >
       <Globe size={16} />
-      <span className="font-medium">{isZh ? "EN" : "中"}</span>
+      <span className="font-medium">{labels[current]}</span>
     </button>
   );
 }
