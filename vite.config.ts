@@ -28,6 +28,7 @@ export default defineConfig({
     manifest: true,
     chunkSizeWarningLimit: 700,
     rollupOptions: {
+      external: ["html2canvas"],
       output: {
         codeSplitting: {
           groups: [
